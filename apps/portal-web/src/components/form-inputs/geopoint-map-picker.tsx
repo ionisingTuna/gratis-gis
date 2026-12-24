@@ -186,8 +186,8 @@ export function GeoPointMapPicker({
     const current = markerRef.current?.getLngLat().wrap();
     const moved =
       !current ||
-      Math.abs(current.lat - value.lat) > 1e-7 ||
-      Math.abs(current.lng - value.lng) > 1e-7;
+      Math.abs(round6(current.lat) - round6(value.lat)) > 1e-7 ||
+      Math.abs(round6(current.lng) - round6(value.lng)) > 1e-7;
     if (!moved) return;
     placeMarker(value.lng, value.lat);
     const inView = m.getBounds().contains([value.lng, value.lat]);
