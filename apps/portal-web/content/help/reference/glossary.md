@@ -24,6 +24,10 @@ documentation. For the AGO term ↔ GratisGIS term mapping, see
 **Admin.** The role with full org control: user management, org
 settings, housekeeping, backups, geocoders.
 
+**Antimeridian.** The meridian at 180 degrees east or west, near the
+International Date Line. In portal web forms, locations picked on a repeated
+copy of the world map are stored between 180 degrees west and 180 degrees east.
+
 **ArcGIS service.** Item type wrapping a reference to an external
 ArcGIS REST feature service or map service. Read-only proxy.
 
