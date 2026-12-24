@@ -27,6 +27,7 @@ export const fr: Partial<CatalogShape> = {
     backToItems: 'Retour aux éléments',
     settings: 'Paramètres',
     language: 'Langue',
+    languageSaveFailed: 'Impossible de changer la langue. Réessayez.',
     geolocationInsecure:
       'Le navigateur ne partage pas le GPS sur cette adresse en HTTP simple. La recherche d’adresse n’utilise pas le GPS. Pour « Ma position », ouvrez le portail en HTTPS. Sur un NAS, c’est Tailscale Serve avec le nom MagicDNS. localhost est aussi accepté.',
   },
