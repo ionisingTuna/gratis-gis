@@ -24,24 +24,27 @@ export function LocaleSwitcher() {
   const t = useT();
   const current = useLocale();
   const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   async function onChange(event: ChangeEvent<HTMLSelectElement>) {
     const next = event.target.value as SupportedLocale;
     if (next === current) return;
     setPending(true);
+    setFailed(false);
     try {
       const res = await fetch('/api/locale', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ locale: next }),
       });
-      if (res.ok) {
-        // Force a hard reload so the server picks the new cookie
-        // up on the very next request. router.refresh() would also
-        // work but only re-renders the server tree; a full reload
-        // catches any once-per-page setup that depends on locale.
-        window.location.reload();
+      if (!res.ok) {
+        setFailed(true);
+        return;
       }
+      // Reload so the server and client both pick up the new cookie.
+      window.location.reload();
+    } catch {
+      setFailed(true);
     } finally {
       setPending(false);
     }
@@ -67,6 +70,11 @@ export function LocaleSwitcher() {
           ))}
         </select>
       </label>
+      {failed ? (
+        <p role="alert" className="text-xs text-danger">
+          {t('common.languageSaveFailed')}
+        </p>
+      ) : null}
       {activeLocale?.machineTranslated ? (
         <a
           href="https://github.com/palavido-dev/gratis-gis/blob/main/CONTRIBUTING-TRANSLATIONS.md"
