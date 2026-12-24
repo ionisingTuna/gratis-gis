@@ -59,6 +59,11 @@ Small to medium organizations who:
 - Need to keep data on-premise for compliance or sovereignty reasons.
 - Want to extend the system themselves (it's AGPL-3.0).
 
+## Clipboard confirmation
+
+Screen readers announce a successful copy even when the action has an icon
+instead of a visible label.
+
 ## Where things live
 
 Every addressable thing in GratisGIS is an **item**. Maps are items.
