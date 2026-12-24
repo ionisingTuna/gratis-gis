@@ -113,7 +113,7 @@ export function GeoPointMapPicker({
         .setLngLat([lng, lat])
         .addTo(m);
       marker.on('dragend', () => {
-        const ll = marker.getLngLat();
+        const ll = marker.getLngLat().wrap();
         onChangeRef.current({ lat: round6(ll.lat), lng: round6(ll.lng) });
       });
       markerRef.current = marker;
@@ -152,8 +152,9 @@ export function GeoPointMapPicker({
           if (readOnlyRef.current) return;
           const lat = round6(e.lngLat.lat);
           const lng = round6(e.lngLat.lng);
+          // Keep the pin in the visible world copy, but save canonical coordinates.
           placeMarker(lng, lat);
-          onChangeRef.current({ lat, lng });
+          onChangeRef.current({ lat, lng: round6(e.lngLat.wrap().lng) });
         });
       } catch {
         if (!cancelled) {
@@ -182,7 +183,7 @@ export function GeoPointMapPicker({
       markerRef.current = null;
       return;
     }
-    const current = markerRef.current?.getLngLat();
+    const current = markerRef.current?.getLngLat().wrap();
     const moved =
       !current ||
       Math.abs(current.lat - value.lat) > 1e-7 ||
