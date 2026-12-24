@@ -59,6 +59,11 @@ Small to medium organizations who:
 - Need to keep data on-premise for compliance or sovereignty reasons.
 - Want to extend the system themselves (it's AGPL-3.0).
 
+## Display language
+
+If the portal cannot save a display language change, it keeps the current
+language and shows a retry message.
+
 ## Where things live
 
 Every addressable thing in GratisGIS is an **item**. Maps are items.
