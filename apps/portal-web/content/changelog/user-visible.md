@@ -21,6 +21,10 @@ new release banner when cutting a version tag.
 
 <!-- entries below this line are surfaced on the public landing page -->
 
+## 2026-12-24 - Form pins work across the date line
+
+A location picked on a repeated copy of the world map now saves the same point as its original copy.
+
 ## 2026-12-24 - Phone forms say what they cannot ask
 
 When a form has a required question the phone cannot answer yet, the Android and iPhone apps now say so as soon as the form opens and name the question, so nobody fills in a whole form first. If an optional question the phone cannot answer is left out, the confirmation after Submit names it as left blank.
