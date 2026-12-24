@@ -21,6 +21,10 @@ new release banner when cutting a version tag.
 
 <!-- entries below this line are surfaced on the public landing page -->
 
+## 2026-12-24 - Language changes show a retry message
+
+If a language change cannot be saved, the portal keeps the current language and asks you to try again.
+
 ## 2026-12-24 - Phone forms say what they cannot ask
 
 When a form has a required question the phone cannot answer yet, the Android and iPhone apps now say so as soon as the form opens and name the question, so nobody fills in a whole form first. If an optional question the phone cannot answer is left out, the confirmation after Submit names it as left blank.
